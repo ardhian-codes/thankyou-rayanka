@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff6e9">
+<title>A Little Hug for Ayan</title>
+<style>
+:root{
+  --cream:#fff8ed; --ink:#4c3b35; --muted:#8b7568; --coral:#f28b78;
+  --peach:#ffd0a8; --yellow:#ffd66f; --blue:#9bc9df; --lav:#c6b5e8;
+  --green:#a9c9a2; --pink:#f6b8c6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:
+ radial-gradient(circle at 15% 20%,#ffe2c6 0 5%,transparent 6%),
+ radial-gradient(circle at 85% 78%,#d8e8ef 0 7%,transparent 8%),var(--cream);transition:opacity .9s,visibility .9s}
+#gate.hide{opacity:0;visibility:hidden;pointer-events:none}
+.gate-inner{max-width:520px;width:100%}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;color:#ad8271;font-weight:800}
+.gate-title{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2.4rem,9vw,4.5rem);line-height:1.03;margin:15px 0;color:#79594b}
+.gate-sub{color:var(--muted);line-height:1.7;max-width:360px;margin:0 auto 25px}
+.clock{display:flex;justify-content:center;gap:10px;margin:22px 0}
+.timebox{background:#fffdf8;border:1px solid #f2dfcb;border-radius:18px;padding:12px 10px;min-width:65px;box-shadow:0 8px 24px #8d604012}
+.timebox b{display:block;font-size:1.65rem;color:#d77e68;font-variant-numeric:tabular-nums}
+.timebox span{font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:#a58d7d}
+.unlock-note{font-size:.78rem;color:#a58d7d;line-height:1.6}
+main{opacity:0;transition:opacity 1s}
+main.ready{opacity:1}
+section{position:relative;padding:100px 22px;min-height:70vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wrap{width:min(760px,100%);margin:auto;position:relative;z-index:1}
+.hero{min-height:100svh;text-align:center;background:linear-gradient(180deg,#fff8ed,#fff0df)}
+.hero h1{font:normal clamp(2.8rem,10vw,5.8rem)/.98 Georgia,serif;margin:20px 0 12px;color:#79594b}
+.hero .sub{color:#997b6d;letter-spacing:.04em}
+#bearCanvas{width:min(390px,88vw);height:min(390px,88vw);display:block;margin:0 auto;filter:drop-shadow(0 18px 15px #9d76501c)}
+.scroll-cue{margin-top:28px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#a88b7b;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.note{background:#fffdf8}
+.note:before,.note:after{content:"";position:absolute;border-radius:50%;width:220px;height:220px;filter:blur(1px);opacity:.42}
+.note:before{background:#ffe0b8;top:-90px;left:-90px}.note:after{background:#d8eaf0;bottom:-100px;right:-90px}
+.kicker{font-size:.7rem;text-transform:uppercase;letter-spacing:.2em;color:#d18470;font-weight:800;margin-bottom:18px}
+h2{font:normal clamp(2rem,7vw,3.3rem)/1.1 Georgia,serif;color:#79594b;margin:0 0 25px}
+.letter{font:normal clamp(1rem,2.5vw,1.13rem)/1.95 Georgia,serif;color:#6c574e}
+.letter p{margin:0 0 1.15em}
+.signature{font:italic 1.45rem Georgia,serif;color:#c97968;margin-top:28px}
+.highlight{background:#fff0e5}
+.memory-card{background:#fffdf8;border:1px solid #f2dfcb;border-radius:28px;padding:clamp(25px,6vw,48px);box-shadow:0 20px 60px #8d604012}
+.wish{background:linear-gradient(145deg,#e8f2f2,#f5edf9)}
+.wish .memory-card{background:#fffdf8e8}
+.wish-list{display:grid;gap:13px;margin-top:28px}
+.wish-item{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid #eee2d9;border-radius:16px;padding:15px 17px;color:#725f56;line-height:1.6}
+.wish-item span{font-size:1.25rem}
+.end{min-height:75vh;text-align:center;background:linear-gradient(160deg,#fff0df,#f8e9ef)}
+.end h2{font-size:clamp(2.5rem,9vw,4.5rem)}
+.end p{color:#8b7568;line-height:1.8;max-width:470px;margin:0 auto}
+.end-mark{font:normal 3rem Georgia,serif;color:#e28b7a;margin:20px}
+footer{text-align:center;padding:25px;color:#aa9285;background:#fff8ed;font-size:.72rem;letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s,transform .85s}
+.reveal.show{opacity:1;transform:none}
+.floaty{position:absolute;font-size:1.2rem;opacity:.65;animation:drift 8s ease-in-out infinite;pointer-events:none}
+@keyframes drift{50%{transform:translateY(-18px) rotate(12deg)}}
+@media(max-width:480px){section{padding:78px 20px}.clock{gap:6px}.timebox{min-width:58px;padding:10px 7px}.timebox b{font-size:1.35rem}}
+
+.music-card{width:min(420px,100%);margin:30px auto 0;padding:14px;background:#fffdf8;
+ border:1px solid #f0dfd2;border-radius:22px;box-shadow:0 12px 32px #8d604012;text-align:left}
+.music-label{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#b18472;
+ margin:0 0 10px 5px;font-weight:800}
+.music-card iframe{display:block;width:100%;height:152px;border:0;border-radius:14px}
+.music-hint{text-align:center;font-size:.72rem;color:#a58d7d;margin:9px 0 0}
+
+</style>
+</head>
+<body class="locked">
+<div id="gate">
+  <div class="gate-inner">
+    <div class="eyebrow">a tiny year-end surprise</div>
+    <h1 class="gate-title">Something soft<br>is waiting for you.</h1>
+    <p class="gate-sub">A little pause before the year turns. Come back when the clock says it's time.</p>
+    <div class="clock" aria-label="Countdown">
+      <div class="timebox"><b id="days">00</b><span>days</span></div>
+      <div class="timebox"><b id="hours">00</b><span>hours</span></div>
+      <div class="timebox"><b id="mins">00</b><span>minutes</span></div>
+      <div class="timebox"><b id="secs">00</b><span>seconds</span></div>
+    </div>
+    <div class="unlock-note">opens on December 31 · 11:40 PM WIB<br>until then, let the little stars keep watch ✦</div>
+  </div>
+</div>
+
+<main id="site">
+<section class="hero">
+  <span class="floaty" style="top:13%;left:12%">✦</span><span class="floaty" style="top:25%;right:12%;animation-delay:1s">♡</span>
+  <div class="wrap">
+    <div class="eyebrow">a new year, a little thank you</div>
+    <canvas id="bearCanvas" width="520" height="520" aria-label="A teddy bear forming from little glowing particles and hugging a heart"></canvas>
+    <h1>For you,<br>Dedek Ayan.</h1>
+    <div class="sub">one warm hug, wrapped in a few words.</div>
+
+    <div class="music-card" aria-label="Spotify music player">
+      <div class="music-label">a song for this little moment. </div>
+      <iframe
+        src="https://open.spotify.com/embed/track/3GhsBdS9ulPK3KCdwHRPhG?utm_source=generator&theme=0"
+        title="Nothing's Gonna Hurt You Baby by Cigarettes After Sex"
+        loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p class="music-hint">tap play to listen · Spotify</p>
+    </div>
+
+    <div class="scroll-cue">scroll slowly ↓</div>
+  </div>
+</section>
+
+<section class="note">
+ <div class="wrap memory-card reveal">
+  <div class="kicker">before the year ends · 01</div>
+  <h2>First, thank you.</h2>
+  <div class="letter">
+   <p>Hi, Dedek Ayan.</p>
+   <p>Before this year turns into another one, I just want to leave you a little something. Nothing complicated, nothing you have to answer perfectly. Just a few words from your Abimanyun, because there are things I don't want to let pass without saying thank you.</p>
+   <p>Thank you for always making room for me whenever I showed up. For receiving me, even when my visits were brief, my timing was messy, or I came and went while carrying a hundred things in my head. You never made me feel like I had to be someone else just to be welcome. That kindness means more than I probably ever managed to explain.</p>
+   <p>Thank you for the little conversations, the familiar presence, and all the small moments that might have looked ordinary from the outside. I kept them somewhere gentle in my memory. I'm grateful that, at some point in this big and busy world, our paths got to cross.</p>
+  </div>
+ </div>
+</section>
+
+<section class="highlight">
+ <div class="wrap reveal">
+  <div class="kicker">a small apology · 02</div>
+  <h2>And I'm sorry, too.</h2>
+  <div class="letter">
+   <p>I'm sorry I never seemed to have enough time for you. I know there were moments when I couldn't stay as long as I wanted, couldn't reply as quickly as I should, or couldn't be present in the way you might have needed. Sometimes life got loud, days got full, and I let the hours slip away before I realised how much time had passed.</p>
+   <p>That doesn't make the lack of time any less real, and I don't want to dress it up with excuses. I wish I had been better at showing my appreciation while I had the chance. You deserved kindness in the little details, too — not only in words saved for special occasions.</p>
+   <p>So, I'm sorry for the times my absence spoke louder than my care. And thank you for never making me feel unwelcome when I found my way to say hello again.</p>
+  </div>
+ </div>
+</section>
+
+<section class="wish">
+ <div class="wrap memory-card reveal">
+  <div class="kicker">for the days ahead · 03</div>
+  <h2>I hope life is gentle with you.</h2>
+  <div class="letter">
+   <p>For the year ahead, I hope you get to know yourself more and more. I hope you grow into someone you feel proud of, at your own pace, in your own way. I hope you find courage for the things that scare you, patience for the things that take time, and people who recognise the good in you without asking you to prove it every day.</p>
+   <p>I hope there are plenty of reasons for you to laugh until your cheeks hurt. I hope your plans slowly find their place, your efforts lead somewhere meaningful, and even the ordinary days give you something nice to remember. When things don't go as planned, I hope you remember that one difficult day doesn't get to decide the story of your whole life.</p>
+   <p>Please take care of yourself, okay? Eat well, rest when you need to, celebrate your tiny wins, and don't be too hard on the person you're still becoming. You have so much life waiting to be lived.</p>
+  </div>
+  <div class="wish-list">
+   <div class="wish-item"><span>☀️</span><div>More days that feel light, safe, and full of laughter.</div></div>
+   <div class="wish-item"><span>🌱</span><div>More growth, without having to rush your own timeline.</div></div>
+   <div class="wish-item"><span>🧸</span><div>More people who treat your heart with gentleness.</div></div>
+   <div class="wish-item"><span>✨</span><div>More little moments that remind you how lovely being here can be.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="note">
+ <div class="wrap reveal">
+  <div class="kicker">one last thing · 04</div>
+  <h2>I'll be cheering for you.</h2>
+  <div class="letter">
+   <p>Wherever the next chapters take us, I sincerely hope yours will be full of good things. And for as long as I'm around, I'll always be glad to see you doing well. I'll be somewhere in the crowd, quietly cheering you on — happy to witness you growing, finding your way, and becoming more and more yourself.</p>
+   <p>You don't have to do anything with these words. You don't owe me a reply, a promise, or a particular feeling. I only wanted you to know that your kindness was noticed, that the time we shared mattered to me, and that I wish you nothing but good things ahead.</p>
+   <p>Thank you for being you, Ayan. I'm sorry for the time I couldn't give. Please keep your little light safe, and let it shine in whatever direction you choose.</p>
+  </div>
+ </div>
+</section>
+
+<section class="end">
+ <div class="wrap reveal">
+  <div class="eyebrow">as the new year begins</div>
+  <div class="end-mark">♡</div>
+  <h2>Be happy, Dedek.</h2>
+  <p>May the coming year be kind to you. May you find beautiful things in unexpected places, and may you never forget that you deserve the same warmth you so easily give to others.</p>
+  <div class="signature">kakak sayang dedek.</div>
+  <p style="margin-top:24px;font-family:Georgia,serif;font-style:italic">with love, Kak Abi ♡</p>
+ </div>
+</section>
+<footer>made with a little warmth · for ayan, at the turn of the year.</footer>
+</main>
+
+<script>
+const target = new Date('2026-12-31T23:40:00+07:00').getTime();
+const gate = document.getElementById('gate');
+const site = document.getElementById('site');
+function unlock(){document.body.classList.remove('locked');gate.classList.add('hide');site.classList.add('ready');startBear();}
+function tick(){
+ const now=Date.now(), diff=target-now;
+ if(diff<=0){unlock();clearInterval(timer);return;}
+ const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+ ['days','hours','mins','secs'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+}
+tick();const timer=setInterval(tick,1000);
+if(Date.now()>=target)unlock();
+
+const canvas=document.getElementById('bearCanvas'),ctx=canvas.getContext('2d');
+let animStarted=false, particles=[], phase=0, startAt=0;
+function bearShape(x,y){
+ // points forming a seated teddy silhouette, with heart centered between its paws
+ const pts=[];
+ function ellipse(cx,cy,rx,ry,n,kind){for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2;let r=.88+Math.random()*.12;pts.push({x:cx+Math.cos(a)*rx*r,y:cy+Math.sin(a)*ry*r,kind});}}
+ ellipse(260,235,112,125,650,'body');
+ ellipse(174,125,42,43,100,'ear');ellipse(346,125,42,43,100,'ear');
+ ellipse(260,365,120,62,260,'body');
+ ellipse(165,365,48,43,100,'paw');ellipse(355,365,48,43,100,'paw');
+ ellipse(260,280,48,44,150,'muzzle');
+ return pts;
+}
+function startBear(){if(animStarted)return;animStarted=true;startAt=performance.now();const pts=bearShape();particles=pts.map((p,i)=>({x:260+(Math.random()-.5)*440,y:260+(Math.random()-.5)*440,tx:p.x,ty:p.y,delay:Math.random()*1100,size:1.5+Math.random()*2.8,tw:Math.random()*6.28}));requestAnimationFrame(drawBear);}
+function heartPath(scale=1){
+ ctx.beginPath();ctx.moveTo(260,300);
+ ctx.bezierCurveTo(220,270,190,245,204,215);
+ ctx.bezierCurveTo(218,185,250,195,260,218);
+ ctx.bezierCurveTo(278,188,313,190,322,218);
+ ctx.bezierCurveTo(335,250,300,276,260,300);ctx.closePath();
+}
+function drawBear(t){
+ const elapsed=t-startAt;ctx.clearRect(0,0,520,520);
+ const progress=Math.min(1,Math.max(0,(elapsed-350)/2100));
+ const ease=1-Math.pow(1-progress,3);
+ // warm ambient glow
+ const glow=ctx.createRadialGradient(260,260,20,260,260,220);glow.addColorStop(0,'rgba(255,218,137,.25)');glow.addColorStop(1,'rgba(255,218,137,0)');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,520,520);
+ particles.forEach(p=>{
+  const k=Math.max(0,Math.min(1,(elapsed-p.delay)/1800));const e=1-Math.pow(1-k,3);
+  const x=p.x+(p.tx-p.x)*e,y=p.y+(p.ty-p.y)*e;
+  const tw=.55+.45*Math.sin(t/380+p.tw);
+  ctx.beginPath();ctx.fillStyle=`rgba(220,151,78,${(.35+.65*e)*tw})`;ctx.arc(x,y,p.size*(.7+.3*e),0,Math.PI*2);ctx.fill();
+ });
+ if(progress>.78){
+  const a=(progress-.78)/.22;
+  ctx.save();ctx.translate(260,260);ctx.scale(1+.025*Math.sin(t/500),1-.018*Math.sin(t/500));ctx.translate(-260,-260);
+  // ears and soft teddy outline
+  ctx.lineWidth=12;ctx.strokeStyle='#b97b49';ctx.fillStyle='#e8b77f';
+  ctx.beginPath();ctx.arc(174,128,39,0,Math.PI*2);ctx.arc(346,128,39,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#f4c995';ctx.beginPath();ctx.arc(174,128,22,0,Math.PI*2);ctx.arc(346,128,22,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#d99c69';ctx.strokeStyle='#b97b49';ctx.lineWidth=10;
+  ctx.beginPath();ctx.ellipse(260,260,118,137,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#f8d9ad';ctx.beginPath();ctx.ellipse(260,282,57,48,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#5a4036';ctx.beginPath();ctx.arc(225,244,7,0,Math.PI*2);ctx.arc(295,244,7,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.moveTo(250,265);ctx.quadraticCurveTo(260,255,270,265);ctx.quadraticCurveTo(260,279,250,265);ctx.fill();
+  // body
+  ctx.fillStyle='#d99c69';ctx.beginPath();ctx.ellipse(260,390,112,83,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  // feet
+  ctx.fillStyle='#efc18d';ctx.beginPath();ctx.ellipse(174,438,52,42,0,0,Math.PI*2);ctx.ellipse(346,438,52,42,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  // arms move inward like a hug
+  const hug=Math.sin(t/650)*3;
+  ctx.lineCap='round';ctx.lineWidth=36;ctx.strokeStyle='#d99c69';
+  ctx.beginPath();ctx.moveTo(177,340);ctx.quadraticCurveTo(205,360,225+hug,335);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(343,340);ctx.quadraticCurveTo(315,360,295-hug,335);ctx.stroke();
+  // heart being hugged
+  ctx.save();ctx.translate(260,325);ctx.scale(1+.045*Math.sin(t/420),1+.045*Math.sin(t/420));ctx.translate(-260,-325);
+  ctx.beginPath();ctx.moveTo(260,365);ctx.bezierCurveTo(220,335,191,310,205,280);ctx.bezierCurveTo(219,250,250,260,260,282);ctx.bezierCurveTo(277,254,310,255,322,282);ctx.bezierCurveTo(336,312,300,342,260,365);ctx.fillStyle='#ef817d';ctx.fill();ctx.lineWidth=8;ctx.strokeStyle='#b96b5e';ctx.stroke();
+  ctx.fillStyle='#ffd9ae';ctx.font='24px Georgia';ctx.textAlign='center';ctx.fillText('♥',260,318);
+  ctx.restore();ctx.restore();
+ }
+ if(animStarted)requestAnimationFrame(drawBear);
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
